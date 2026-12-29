@@ -1,6 +1,7 @@
 // this import will allow the componet to remmeber a value that the user types
 import { ChangeEvent, useState } from "react"
 import { getLocation, Location } from './geocoding'
+import { getForecast } from "./forecast";
 
 function CitySearch(){
     // this states will give you the current value of city and a function we can call later to change the the value of city which is setcity
@@ -25,9 +26,16 @@ function CitySearch(){
         const location = await getLocation(city)
         // then we set these coordinates to our state and save them to display back to the user
         setCoordinates(location)
+        // this will check that there is a location, if not we will display an error message and return out of the function
         if(!location){
             setMessage("Error: Location not found")
+            return
         }
+
+        // then we will get the data from our function in another file and give the function the users cities latitude and longitude 
+        const forecast = await getForecast(location.latitude, location.longitude)
+        // then we will check to see that the data is coming through correctly
+        console.log(forecast)
     }
     
     return(<div>
