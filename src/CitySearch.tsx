@@ -1,12 +1,15 @@
 // this import will allow the componet to remmeber a value that the user types
 import { ChangeEvent, useState } from "react"
-import { getLocation } from './geocoding'
+import { getLocation, Location } from './geocoding'
 
 function CitySearch(){
-    // this componet will give you the current value of city and a function we can call later to change the the value of city which is setcity
+    // this states will give you the current value of city and a function we can call later to change the the value of city which is setcity
     const [city, setCity] = useState("");
-    // we will make another componet that will keep track of the users last city searched
+    // we will make another state that will keep track of the users last city searched
     const [searchedCity, setSearchedCity] = useState("")
+    // for this state we use our import Location which has an interface and defines the longitude and latitude for us. we do this so that we can set our coordinates to this interface
+    // so thatr we may be able to save the longitude and latitude. we use null so that it doesn't define an invalid request as 0, because it's an actual coordinate in the ocean 
+    const [coordinates, setCoordinates] = useState<Location | null>(null)
     // we will write a function will store the users value in city by using setcity to save it. we also define what e is, and it this case its a even changer which uses html elements
     function handleCityChange(e: ChangeEvent<HTMLInputElement>){
         setCity(e.target.value);
@@ -15,13 +18,16 @@ function CitySearch(){
     // we use async because we need to wait for the response of the api to come back
     async function clickSearchedCity(){
         setSearchedCity(city)
-        // this is to ensure that once the user types the city they want to search for, it returns all the data for that city, espically the latitude and longitude 
-        console.log(await getLocation(city))
+        // this is to ensure that once the user types the city they want to search for, it returns all the data for that city, specifically the latitude and longitude 
+        const location = await getLocation(city)
+        // then we set these coordinates to our state and save them to display back to the user
+        setCoordinates(location)
     }
     
     return(<div>
                 <input value={city} onChange={handleCityChange}/>
                 <p>City: {searchedCity}</p>
+                {coordinates && <p>Longitude: {coordinates.longitude} Latitude: {coordinates.latitude}</p>}
                 <button onClick={clickSearchedCity}>search city</button>
             </div>)
 }

@@ -1,6 +1,6 @@
 
 // we make this interface because when we are requesting data, we want to specify which data we want to retreieve 
-interface Location{
+export interface Location{
     latitude: number
     longitude: number
 }
