@@ -1,3 +1,4 @@
+import CitySearch from "./CitySearch"
 
 // this is called a componet, and it just a function that returns what we want to see 
 function App(){
@@ -5,6 +6,7 @@ function App(){
         <div>
             <h1>Outdoor Planner</h1>
             <p>This is a website that will help plan what to do for the outdoors</p>
+            <CitySearch/>
         </div>
     )
 }
