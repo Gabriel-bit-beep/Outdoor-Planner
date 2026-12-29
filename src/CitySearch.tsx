@@ -10,6 +10,8 @@ function CitySearch(){
     // for this state we use our import Location which has an interface and defines the longitude and latitude for us. we do this so that we can set our coordinates to this interface
     // so thatr we may be able to save the longitude and latitude. we use null so that it doesn't define an invalid request as 0, because it's an actual coordinate in the ocean 
     const [coordinates, setCoordinates] = useState<Location | null>(null)
+    // we will use a state to display a message to the user to explain if the location they typed was found or not
+    const [message, setMessage] = useState("")
     // we will write a function will store the users value in city by using setcity to save it. we also define what e is, and it this case its a even changer which uses html elements
     function handleCityChange(e: ChangeEvent<HTMLInputElement>){
         setCity(e.target.value);
@@ -18,16 +20,21 @@ function CitySearch(){
     // we use async because we need to wait for the response of the api to come back
     async function clickSearchedCity(){
         setSearchedCity(city)
+        setMessage('')
         // this is to ensure that once the user types the city they want to search for, it returns all the data for that city, specifically the latitude and longitude 
         const location = await getLocation(city)
         // then we set these coordinates to our state and save them to display back to the user
         setCoordinates(location)
+        if(!location){
+            setMessage("Error: Location not found")
+        }
     }
     
     return(<div>
                 <input value={city} onChange={handleCityChange}/>
                 <p>City: {searchedCity}</p>
                 {coordinates && <p>Longitude: {coordinates.longitude} Latitude: {coordinates.latitude}</p>}
+                <p>{message}</p>
                 <button onClick={clickSearchedCity}>search city</button>
             </div>)
 }

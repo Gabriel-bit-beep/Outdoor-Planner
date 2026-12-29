@@ -6,8 +6,9 @@ export interface Location{
 }
 
 // we make a list since the api we are calling to uses results and wraps all the data inside it
+// we add a ? to tell typescript that the data might be missing, then we do a check to confirm this inside the function
 interface LocationResponse{
-    results: Location[]
+    results?: Location[]
 }
 
 // we will define our function that will make the request to the html link we give it
@@ -25,6 +26,12 @@ export async function getLocation(city: string){
 
     // we will make a variable to save this data that we have retrieved if successful, we use the interface to specify the data we want exactly, which in this case is the latitude and longitude
     const data: LocationResponse = await response.json()
+
+    // before we save anything, we first check to see that there is no result, if there isn't then we return null
+    if(!data.results){
+        return null
+    }
+
     const location = data.results[0]
     // after we wait and successfully get our data, we will specify exactly what we want from the data, and then return it
     return {latitude: location.latitude, longitude: location.longitude}
