@@ -3,6 +3,12 @@ import { ChangeEvent, useState } from "react"
 import { getLocation, Location } from './geocoding'
 import { getForecast, OneSingleHour } from "./forecast";
 
+// this function will return the string time, as a hour format so it's easier for the user to read. 
+// we have it outside the citySearch because we aren't using the useState which needs to be remembered and updated everytime the user types something in the input.
+function formatTime(time: string){
+    return new Date(time).toLocaleTimeString('en-US', { hour: 'numeric'})
+}
+
 function CitySearch(){
     // this states will give you the current value of city and a function we can call later to change the the value of city which is setcity
     const [city, setCity] = useState("");
@@ -19,6 +25,7 @@ function CitySearch(){
     function handleCityChange(e: ChangeEvent<HTMLInputElement>){
         setCity(e.target.value);
     }
+
     // this function copiues the one state which is city and saved it into another state which is setSearchedCity, this will allow the program to keep track of the users last searched city
     // we use async because we need to wait for the response of the api to come back
     async function clickSearchedCity(){
@@ -60,7 +67,7 @@ function CitySearch(){
                     <tbody>
                         {hours.map((hour) => (
                         <tr key={hour.time}>
-                            <td>{hour.time}</td> 
+                            <td>{formatTime(hour.time)}</td> 
                             <td>{hour.temp}</td> 
                             <td>{hour.rainChance}</td> 
                             <td>{hour.uvIndex}</td> 
