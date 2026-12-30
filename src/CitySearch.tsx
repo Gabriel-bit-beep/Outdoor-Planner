@@ -47,10 +47,28 @@ function CitySearch(){
                 {coordinates && <p>Longitude: {coordinates.longitude} Latitude: {coordinates.latitude}</p>}
                 <p>{message}</p>
                 <button onClick={clickSearchedCity}>search city</button>
-                <ul>
-                    {hours.map((hour) => <li key={hour.time}>{hour.time} {hour.temp} {hour.rainChance} {hour.uvIndex} {hour.windSpeed}</li>)}
-
-                </ul>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Temp (°F)</th>
+                            <th>Rain Chance (%)</th>
+                            <th>UV Index</th>
+                            <th>Wind Speed (mph)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {hours.map((hour) => (
+                        <tr key={hour.time}>
+                            <td>{hour.time}</td> 
+                            <td>{hour.temp}</td> 
+                            <td>{hour.rainChance}</td> 
+                            <td>{hour.uvIndex}</td> 
+                            <td>{hour.windSpeed}</td>
+                        </tr>
+                        ))}
+                    </tbody>
+                </table>
             </div>)
 }
 
