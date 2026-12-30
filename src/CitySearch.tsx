@@ -1,7 +1,7 @@
 // this import will allow the componet to remmeber a value that the user types
 import { ChangeEvent, useState } from "react"
 import { getLocation, Location } from './geocoding'
-import { getForecast } from "./forecast";
+import { getForecast, OneSingleHour } from "./forecast";
 
 function CitySearch(){
     // this states will give you the current value of city and a function we can call later to change the the value of city which is setcity
@@ -13,6 +13,8 @@ function CitySearch(){
     const [coordinates, setCoordinates] = useState<Location | null>(null)
     // we will use a state to display a message to the user to explain if the location they typed was found or not
     const [message, setMessage] = useState("")
+    // we will make a state that will hour a list of our forecast that we defined in the other file
+    const [hours, setHours] = useState<OneSingleHour[]>([])
     // we will write a function will store the users value in city by using setcity to save it. we also define what e is, and it this case its a even changer which uses html elements
     function handleCityChange(e: ChangeEvent<HTMLInputElement>){
         setCity(e.target.value);
@@ -34,8 +36,9 @@ function CitySearch(){
 
         // then we will get the data from our function in another file and give the function the users cities latitude and longitude 
         const forecast = await getForecast(location.latitude, location.longitude)
-        // then we will check to see that the data is coming through correctly
-        console.log(forecast)
+        // oncd we get our list of time, wind, uv index, temp, and rain chance, then we will save it to our list of hours. 
+        // this way we can make a map to each value in the list and display it in our website 
+        setHours(forecast)
     }
     
     return(<div>
@@ -44,6 +47,10 @@ function CitySearch(){
                 {coordinates && <p>Longitude: {coordinates.longitude} Latitude: {coordinates.latitude}</p>}
                 <p>{message}</p>
                 <button onClick={clickSearchedCity}>search city</button>
+                <ul>
+                    {hours.map((hour) => <li key={hour.time}>{hour.time} {hour.temp} {hour.rainChance} {hour.uvIndex} {hour.windSpeed}</li>)}
+
+                </ul>
             </div>)
 }
 
