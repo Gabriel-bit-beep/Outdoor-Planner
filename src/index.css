@@ -1,0 +1,47 @@
+/*The .intro is a specified className i gave to a element to specify that i want this element to have something that the rest won't have
+which is just the the title and paragraph that i have at the top of the website is just in the center*/
+.intro{
+    text-align: center;
+}
+
+/*Same for this i specified the element div element in city serarch to be able to center all the other elements and have a gap of 40px for best practice*/
+.city-intro{
+    display: flex;
+    justify-content: center;
+}
+
+
+/* this button is for every button we make will have this style, the padding just means the space between text and edge. 
+and the background color well just changes the color of the button to be blue*/
+button{
+    padding: 14px;
+    background-color: black;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+/* the body is just the overall website and how it looks, i just found this font and padding online which i researched is best practice for react style pages*/
+body{
+    font-family: Helvetica, Arial, sans-serif;
+    padding: 20px
+}
+
+/*Same for this table, color makes it easier for ther table to be seen and the border collapse just deletes the outer edges of the lines around the data*/
+table{
+    color:#0f172a;
+    border-collapse: collapse;
+}
+
+/*also the thicker line seperates the heading from the data so its easier to read*/
+th{
+    padding: 12px 16px;
+    border-bottom: 2px solid #0f172a;
+    text-align: center;
+}
+/*Same for this as well*/
+td{
+    padding: 12px 16px;
+    border-bottom: 1px solid #cbd5e1; 
+}

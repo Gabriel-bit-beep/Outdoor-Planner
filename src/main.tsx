@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import './index.css'
 import App from './App'
 
 // using these imports we will call the index.html file, which will help display my files, it will look for the div inside the html file

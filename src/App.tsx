@@ -4,9 +4,11 @@ import CitySearch from "./CitySearch"
 function App(){
     return (
         <div>
-            <h1>Outdoor Planner</h1>
-            <p>This is a website that will help plan what to do for the outdoors</p>
-            <CitySearch/>
+            <div className="intro">
+                <h1>Outdoor Planner</h1>
+                <p>This is a website that will help plan what to do for the outdoors</p>
+                <CitySearch/>
+            </div>
         </div>
     )
 }
