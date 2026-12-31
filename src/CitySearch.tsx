@@ -48,7 +48,8 @@ function CitySearch(){
         setHours(forecast)
     }
     
-    return(<div>
+    return(<div className="city-intro">
+                <div>
                 <input value={city} onChange={handleCityChange}/>
                 <p>City: {searchedCity}</p>
                 {coordinates && <p>Longitude: {coordinates.longitude} Latitude: {coordinates.latitude}</p>}
@@ -76,6 +77,7 @@ function CitySearch(){
                         ))}
                     </tbody>
                 </table>
+                </div>
             </div>)
 }
 
