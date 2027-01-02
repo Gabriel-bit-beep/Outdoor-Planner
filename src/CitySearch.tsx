@@ -2,6 +2,8 @@
 import { ChangeEvent, useState } from "react"
 import { getLocation, Location } from './geocoding'
 import { getForecast, OneSingleHour } from "./forecast";
+import { Activity } from "./scoring";
+import ActivityPicker from "./ActivityPicker";
 
 // this function will return the string time, as a hour format so it's easier for the user to read. 
 // we have it outside the citySearch because we aren't using the useState which needs to be remembered and updated everytime the user types something in the input.
@@ -23,6 +25,9 @@ function CitySearch(){
     const [hours, setHours] = useState<OneSingleHour[]>([])
     // we will have a state where we determine if the data loads at all we let the user know
     const [loading, setLoading] = useState(false)
+    // we will write a state to keep track of the activity that the user picked, we will have a defualt option of the user clicking running
+    // this will also allow us to set up the onPick function and send the activity that the user choice
+    const [activity, setActivity] = useState<Activity>("Running")
 
     // we will write a function will store the users value in city by using setcity to save it. we also define what e is, and it this case its a even changer which uses html elements
     function handleCityChange(e: ChangeEvent<HTMLInputElement>){
@@ -77,6 +82,7 @@ function CitySearch(){
                     <p>{message}</p>
                     <button onClick={clickSearchedCity}>search city</button>
                     {loading && <p>Loading...</p>}
+                    <ActivityPicker activity={activity} onPick={setActivity}/>
                     <table>
                         <thead>
                             <tr>
