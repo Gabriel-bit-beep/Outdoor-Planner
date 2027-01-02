@@ -4,6 +4,7 @@ import { getLocation, Location } from './geocoding'
 import { getForecast, OneSingleHour } from "./forecast";
 import { Activity } from "./scoring";
 import ActivityPicker from "./ActivityPicker";
+import { scoreActivites, checkTime } from "./scoring";
 
 // this function will return the string time, as a hour format so it's easier for the user to read. 
 // we have it outside the citySearch because we aren't using the useState which needs to be remembered and updated everytime the user types something in the input.
@@ -91,6 +92,7 @@ function CitySearch(){
                                 <th>Rain Chance (%)</th>
                                 <th>UV Index</th>
                                 <th>Wind Speed (mph)</th>
+                                <th>Score</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -101,6 +103,7 @@ function CitySearch(){
                                 <td>{hour.rainChance}</td> 
                                 <td>{hour.uvIndex}</td> 
                                 <td>{hour.windSpeed}</td>
+                                <td>{checkTime(hour.time) ? "Stay inside, it's late" : scoreActivites(hour, activity)}</td>
                             </tr>
                             ))}
                         </tbody>
